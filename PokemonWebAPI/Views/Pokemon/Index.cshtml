@@ -1,0 +1,26 @@
+﻿@model List<PokemonWebApp.Models.Pokemon>
+@{
+    ViewBag.Title = "Catálogo Pokémon";
+}
+
+<h2 style="text-align:center; font-size:2.5em; margin:30px 0;">Catálogo Pokémon</h2>
+
+<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:20px; padding:20px;">
+    @foreach (var p in Model)
+    {
+        <div style="width:220px; text-align:center; border:1px solid #ddd; border-radius:10px; padding:15px;">
+            <h3 style="text-transform:uppercase; font-weight:bold;">@p.name</h3>
+
+            @if (p.sprites != null && !string.IsNullOrEmpty(p.sprites.front_default))
+            {
+                <img src="@p.sprites.front_default" alt="@p.name" style="width:120px; height:120px;" />
+            }
+
+            <p style="font-size:0.85em; color:#555; margin:10px 0;">
+                Pokémon obtenido desde la API PokéAPI utilizando ASP.NET MVC y JSON.
+            </p>
+            @Html.ActionLink("Ver Pokémon", "Details", new { name = p.name },
+                new { style = "background:#2e7d32; color:white; padding:8px 16px; border-radius:5px; text-decoration:none; display:inline-block;" })
+        </div>
+    }
+</div>

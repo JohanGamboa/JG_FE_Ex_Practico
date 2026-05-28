@@ -1,0 +1,94 @@
+﻿@model PokemonWebApp.Models.Pokemon
+
+@{
+    ViewBag.Title = "Detalle Pokémon";
+}
+
+<div style="max-width:600px; margin:40px auto; background:white; border-radius:15px; padding:30px; box-shadow:0 0 15px rgba(0,0,0,0.1); font-family:sans-serif; text-align:center;">
+
+    <h1 style="text-transform:uppercase; color:#2e7d32;">
+        @Model.name
+    </h1>
+
+    <p style="color:gray;">
+        Pokémon N.º @Model.id
+    </p>
+
+    @if (Model.sprites != null && !string.IsNullOrEmpty(Model.sprites.front_default))
+    {
+        <img src="@Model.sprites.front_default"
+             alt="@Model.name"
+             style="width:220px; height:220px;" />
+    }
+    else
+    {
+        <p>Sin imagen disponible</p>
+    }
+
+    <h3 style="margin-top:20px;">Tipo</h3>
+
+    <div style="margin-bottom:20px;">
+
+        @if (Model.types != null)
+        {
+            foreach (var t in Model.types)
+            {
+                <span style="background:#2e7d32; color:white; padding:8px 15px; border-radius:20px; margin:5px; display:inline-block; text-transform:uppercase;">
+                    @t.type.name
+                </span>
+            }
+        }
+        else
+        {
+            <p>No tiene tipos disponibles</p>
+        }
+
+    </div>
+
+    <div style="display:flex; justify-content:center; gap:40px; margin:25px 0;">
+
+        <div>
+            <h4>Altura</h4>
+            <p>@(Model.height / 10.0) m</p>
+        </div>
+
+        <div>
+            <h4>Peso</h4>
+            <p>@(Model.weight / 10.0) kg</p>
+        </div>
+
+    </div>
+
+    <h3>Habilidades</h3>
+
+    <div>
+
+        @if (Model.abilities != null)
+        {
+            foreach (var a in Model.abilities)
+            {
+                <span style="background:#f1f1f1; padding:8px 12px; border-radius:15px; margin:5px; display:inline-block;">
+                    @a.ability.name
+                </span>
+            }
+        }
+        else
+        {
+            <p>No tiene habilidades disponibles</p>
+        }
+
+    </div>
+
+    <p style="margin-top:30px; color:#666;">
+        Información obtenida desde la PokéAPI usando ASP.NET MVC.
+    </p>
+
+    <br />
+
+    @Html.ActionLink("← Volver", "Index", null,
+        new
+            {
+            style = "background:#2e7d32; color:white; padding:10px 20px; border-radius:8px; text-decoration:none;"
+        })
+
+</div>
